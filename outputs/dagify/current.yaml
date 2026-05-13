@@ -1,98 +1,173 @@
 dag_type: plain_text
-description: A workflow for building a MD3 design-based desktop web app IM software
-  with separated frontend and backend. Using Vue.js and Python
-name: build_md3_desktopweb_im_app
+description: Design a web-based Instant Messaging (IM) program with Material Design
+  3 style using Vue.js for frontend and Python for backend, implementing basic features
+  inspired by WeChat.
+name: md3_web_im_program_design_with_vue_and_python
 nodes:
-  create_messaging_end_point:
+  conduct_end_to_end_testing:
     agent: false
-    description: Create messaging endpoint for the web IM software backend using Python.
-    name: create_messaging_end_point
+    description: Perform comprehensive testing of all implemented features including
+      UI, backend API, real-time messaging, and user workflows.
+    name: conduct_end_to_end_testing
     nodes_depended_on:
-    - setup_python_backend
+    - implement_real_time_messaging
     nodes_dependent_on: []
-    prompt: Create a messaging endpoint in Python using FastAPI. Handle chat and message
-      requests.
-  create_user_auth_end_point:
+    prompt: Design and execute end-to-end tests to verify correct operation of the
+      IM app including user registration/login, contacts, chatting, status updates,
+      and real-time message delivery.
+  define_basic_backend_api_specifications:
     agent: false
-    description: Create user authentication endpoint for the web IM software backend
-      using Python.
-    name: create_user_auth_end_point
-    nodes_depended_on:
-    - setup_python_backend
-    nodes_dependent_on: []
-    prompt: Create a user authentication endpoint in Python using FastAPI. Handle
-      registration and login requests.
-  design_md3_layout:
-    agent: false
-    description: Design the MD3 layout for the web IM software frontend.
-    name: design_md3_layout
-    nodes_depended_on:
-    - setup_vue_frontend
-    nodes_dependent_on: []
-    prompt: Design a MD3 layout for the web IM frontend. Include key components such
-      as chat windows, user list and header.
-  implement_md3_ui_elements:
-    agent: false
-    description: Implement MD3 UI elements for the web IM software frontend.
-    name: implement_md3_ui_elements
-    nodes_depended_on:
-    - design_md3_layout
-    nodes_dependent_on: []
-    prompt: Implement MD3 UI elements such as buttons, input fields and cards in the
-      web IM frontend.
-  install_libraries_and_dependencies:
-    agent: false
-    description: Install all required libraries and dependencies for frontend and
-      backend.
-    name: install_libraries_and_dependencies
-    nodes_depended_on:
-    - plan_project_architecture
-    nodes_dependent_on: []
-    prompt: Install vue and python libraries and their dependencies for frontend and
-      backend.
-  plan_project_architecture:
-    agent: false
-    description: Plan project architecture for separate frontend and backend with
-      MD3 design.
-    name: plan_project_architecture
+    description: Specify REST API endpoints and data contracts for user auth, messaging,
+      contacts, and status updates.
+    name: define_basic_backend_api_specifications
     nodes_depended_on: []
-    nodes_dependent_on: []
-    prompt: Plan the architecture for a separate frontend and backend system with
-      a MD3 design. Include diagrams and key components.
-  setup_python_backend:
+    nodes_dependent_on:
+    - implement_python_user_auth_api
+    - implement_python_messaging_api
+    - implement_python_contact_management_api
+    - implement_python_presence_api
+    prompt: List all necessary HTTP REST API endpoints with methods, paths, request/response
+      JSON formats needed for backend services supporting user authentication, messaging,
+      contact list, and presence/status update features in the IM app.
+  define_ui_design_specifications_md3_style:
     agent: false
-    description: Setup backend for the web IM software using Python.
-    name: setup_python_backend
-    nodes_depended_on:
-    - install_libraries_and_dependencies
-    nodes_dependent_on: []
-    prompt: Setup a new Python project using a framework like FastAPI. Include API
-      for user authentication and messaging.
-  setup_vue_frontend:
+    description: Specify Material Design 3 style guidelines and key UI components
+      for the IM frontend.
+    name: define_ui_design_specifications_md3_style
+    nodes_depended_on: []
+    nodes_dependent_on:
+    - design_vue_chat_interface_components
+    - design_vue_login_and_registration_pages
+    prompt: List and describe the Material Design 3 (MD3) style elements, color palettes,
+      typography, iconography, and component style requirements for the IM program's
+      frontend UI design.
+  design_vue_chat_interface_components:
     agent: false
-    description: Setup frontend for the web IM software using MD3 design.
-    name: setup_vue_frontend
+    description: Define Vue components for the chat interface including conversation
+      list, message window, message bubbles, input box, and status indicators.
+    name: design_vue_chat_interface_components
     nodes_depended_on:
-    - install_libraries_and_dependencies
-    nodes_dependent_on: []
-    prompt: Setup a new Vue.js project with MD3 design for the web IM application.
-      Include router and state management.
-  test_and_deploy_backend:
+    - define_ui_design_specifications_md3_style
+    nodes_dependent_on:
+    - implement_vue_chat_interface
+    prompt: Design and specify functional Vue.js components for the chat interface
+      of the IM app, adhering to MD3 UI specifications, including conversation list,
+      chat window with message bubbles, message input box, and online/offline status
+      indicators.
+  design_vue_login_and_registration_pages:
     agent: false
-    description: Test and deploy the web IM software backend.
-    name: test_and_deploy_backend
+    description: Define the UI structure and form fields for user login and registration
+      pages using MD3 design.
+    name: design_vue_login_and_registration_pages
     nodes_depended_on:
-    - create_user_auth_end_point
-    - create_messaging_end_point
-    nodes_dependent_on: []
-    prompt: Test and deploy the web IM backend using Python. Make sure all endpoints
-      are working as expected.
-  test_and_deploy_frontend:
+    - define_ui_design_specifications_md3_style
+    nodes_dependent_on:
+    - implement_vue_login_and_registration
+    prompt: Design Vue.js components for user login and registration pages following
+      MD3 style guidelines. Include form fields for username, password, verification,
+      and UX feedback for errors and loading states.
+  implement_python_contact_management_api:
     agent: false
-    description: Test and deploy the web IM software frontend.
-    name: test_and_deploy_frontend
+    description: Develop Python backend endpoints to manage user contacts and friend
+      requests.
+    name: implement_python_contact_management_api
     nodes_depended_on:
-    - implement_md3_ui_elements
-    nodes_dependent_on: []
-    prompt: Test and deploy the web IM frontend using Vue.js. Make sure all UI elements
-      are working as expected.
+    - define_basic_backend_api_specifications
+    nodes_dependent_on:
+    - integrate_backend_with_database
+    prompt: 'Create REST API endpoints in Python for managing contact lists: adding
+      friends, accepting/declining friend requests, and listing contacts.'
+  implement_python_messaging_api:
+    agent: false
+    description: Develop Python backend endpoints to send, receive, and retrieve chat
+      messages between users.
+    name: implement_python_messaging_api
+    nodes_depended_on:
+    - define_basic_backend_api_specifications
+    nodes_dependent_on:
+    - integrate_backend_with_database
+    prompt: 'Create Python REST API endpoints for messaging features: sending messages,
+      fetching message history, and message status (delivered/read).'
+  implement_python_presence_api:
+    agent: false
+    description: Develop Python backend endpoints for user presence and status updates.
+    name: implement_python_presence_api
+    nodes_depended_on:
+    - define_basic_backend_api_specifications
+    nodes_dependent_on:
+    - integrate_backend_with_database
+    prompt: Implement REST API endpoints to update and fetch user online/offline status
+      and 'last seen' timestamps.
+  implement_python_user_auth_api:
+    agent: false
+    description: Develop Python backend endpoints handling user registration, login,
+      logout, and token/session management.
+    name: implement_python_user_auth_api
+    nodes_depended_on:
+    - define_basic_backend_api_specifications
+    nodes_dependent_on:
+    - integrate_backend_with_database
+    prompt: Create Python REST API endpoints for user authentication (register, login,
+      logout) including secure password storage and session or token management.
+  implement_real_time_messaging:
+    agent: false
+    description: Add real-time messaging functionality using WebSocket or similar
+      protocol for instantaneous message delivery.
+    name: implement_real_time_messaging
+    nodes_depended_on:
+    - integrate_frontend_with_backend
+    nodes_dependent_on:
+    - conduct_end_to_end_testing
+    prompt: Implement WebSocket or similar real-time protocol on backend and frontend
+      to enable instant sending and receiving of messages with delivery and read receipts.
+  implement_vue_chat_interface:
+    agent: false
+    description: Develop frontend Vue components for the chat interface according
+      to design specifications.
+    name: implement_vue_chat_interface
+    nodes_depended_on:
+    - design_vue_chat_interface_components
+    nodes_dependent_on:
+    - integrate_frontend_with_backend
+    prompt: Implement Vue.js chat interface components for conversation list, message
+      area, input field, and online indicators, strictly following the designed MD3
+      style specifications.
+  implement_vue_login_and_registration:
+    agent: false
+    description: Develop Vue components and logic for user login and registration
+      UI pages.
+    name: implement_vue_login_and_registration
+    nodes_depended_on:
+    - design_vue_login_and_registration_pages
+    nodes_dependent_on:
+    - integrate_frontend_with_backend
+    prompt: Implement the login and registration pages in Vue.js including form validation,
+      UI feedback, and MD3 compliance as specified.
+  integrate_backend_with_database:
+    agent: false
+    description: Design and implement the database schema and connect all backend
+      services to it.
+    name: integrate_backend_with_database
+    nodes_depended_on:
+    - implement_python_user_auth_api
+    - implement_python_messaging_api
+    - implement_python_contact_management_api
+    - implement_python_presence_api
+    nodes_dependent_on:
+    - integrate_frontend_with_backend
+    prompt: Design the database schema for users, messages, contacts, and presence
+      data. Implement persistent storage integration for all backend API endpoints.
+  integrate_frontend_with_backend:
+    agent: false
+    description: Connect Vue frontend components with Python backend APIs using HTTP
+      and WebSocket protocols.
+    name: integrate_frontend_with_backend
+    nodes_depended_on:
+    - implement_vue_chat_interface
+    - implement_vue_login_and_registration
+    - integrate_backend_with_database
+    nodes_dependent_on:
+    - implement_real_time_messaging
+    prompt: Implement the integration of Vue.js frontend with the Python backend REST
+      APIs for auth, messaging, contacts, and presence. Prepare for real-time messaging
+      integration.
